@@ -1,3 +1,5 @@
+// PhishShield - popup.js
+
 document.addEventListener("DOMContentLoaded", function () {
   const resultDiv = document.getElementById("result");
   const loadingDiv = document.getElementById("loading");
@@ -20,7 +22,11 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    const verdict = response.isPhishing ? "❌ Phishing" : "✅ Safe";
+    // UPDATED: Added a span with black color for "Safe"
+    const verdict = response.isPhishing 
+      ? "❌ Phishing" 
+      : '✅ <span style="color:#fff;">Safe</span>';
+      
     const verdictClass = response.isPhishing ? "phishing" : "safe";
 
     resultDiv.innerHTML = `
@@ -38,9 +44,15 @@ document.addEventListener("DOMContentLoaded", function () {
       history.forEach((entry) => {
         const el = document.createElement("div");
         el.className = `history-entry ${entry.isPhishing ? 'phishing' : 'safe'}`;
+        
+        // UPDATED: Added a span with black color for "Safe"
+        const entryVerdict = entry.isPhishing 
+          ? '❌ <span style="color:#000;">Phishing</span>'
+          : '✅ <span style="color:#000;">Safe</span>';
+          
         el.innerHTML = `
           <div>
-            <strong>${entry.isPhishing ? '❌ Phishing' : '✅ Safe'}</strong>
+            <strong>${entryVerdict}</strong>
             <a href="https://safebrowsing.google.com/safebrowsing/report_phish/?url=${encodeURIComponent(entry.url)}" 
                target="_blank" 
                class="report-link">Report</a>

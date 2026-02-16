@@ -1,38 +1,73 @@
+/* styles.css */
 body {
-  font-family: Arial, sans-serif;
-  padding: 10px;
+  background-color: #050b15; /* Fallback color */
+  /* Gradient with black on top and blue on the bottom */
+  background: linear-gradient(180deg, #10213d 0%, #0a192f 100%);
+  color: #e0e0e0;
+  /* UPDATED FONT */
+  font-family: Montserrat, "Segoe UI", Tahoma, sans-serif;
   width: 320px;
-  background-color: #f9f9f9;
+  padding: 12px;
+  box-sizing: border-box;
 }
 
-button {
-  padding: 8px 12px;
+h3, h4 {
+  color: #ffffff;
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #444;
+  padding-bottom: 6px;
+}
+
+h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+h4 {
   font-size: 14px;
-  background-color: #4CAF50;
+}
+
+hr {
   border: none;
-  color: white;
-  border-radius: 5px;
-  cursor: pointer;
+  height: 1px;
+  background-color: #444;
+  margin: 12px 0;
 }
 
-button:hover {
-  background-color: #45a049;
+#currentStatus {
+  padding: 5px 0;
 }
 
-.safe {
-  color: green;
-  font-weight: bold;
+#loading {
+  color: #aaa;
+  font-style: italic;
 }
-.phishing {
-  color: red;
-  font-weight: bold;
+
+#result {
+  font-weight: 600;
+  word-break: break-all;
 }
-.error {
-  color: darkorange;
-  font-weight: bold;
+
+#history {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 5px; /* For scrollbar */
 }
-.history-entry {
-  margin-bottom: 10px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #ccc;
+
+/* Custom scrollbar for dark theme */
+#history::-webkit-scrollbar {
+  width: 6px;
+}
+#history::-webkit-scrollbar-track {
+  background: #333;
+  border-radius: 3px;
+}
+#history::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+#history::-webkit-scrollbar-thumb:hover {
+  background: #666;
 }
